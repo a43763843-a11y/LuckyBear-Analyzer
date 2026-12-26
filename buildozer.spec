@@ -11,7 +11,8 @@ fullscreen = 0
 android.api = 35
 android.sdk_path = /usr/local/lib/android/sdk
 android.build_tools_version = 35.0.0
-android.minapi = 23
+# Python 3.14 uses preadv/pwritev, available in Android API 24+.
+android.minapi = 24
 android.ndk = 28c
 android.archs = arm64-v8a, armeabi-v7a
 android.allow_backup = True
