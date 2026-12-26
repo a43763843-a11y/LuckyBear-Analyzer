@@ -44,6 +44,13 @@ jobs:
           "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          # Buildozer 1.5.0 expects the legacy tools/bin/sdkmanager path.
+          mkdir -p "$ANDROID_HOME/tools/bin"
+          cat > "$ANDROID_HOME/tools/bin/sdkmanager" <<EOF
+          #!/usr/bin/env bash
+          exec "$SDKMANAGER" "$@"
+          EOF
+          chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
           echo "ANDROIDSDK=$ANDROID_HOME" >> "$GITHUB_ENV"
 
       - name: Install system dependencies
