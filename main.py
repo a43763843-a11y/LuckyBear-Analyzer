@@ -1,6 +1,7 @@
 # LuckyBear Analyzer PRO — Android-friendly Kivy application
 # Records user-entered slot results and calculates descriptive statistics only.
 # It does not connect to, control, or predict any casino game.
+# Build validation: Android packaging uses the repository's GitHub Actions workflow.
 
 import csv
 import os
