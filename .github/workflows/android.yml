@@ -48,7 +48,7 @@ jobs:
           mkdir -p "$ANDROID_HOME/tools/bin"
           cat > "$ANDROID_HOME/tools/bin/sdkmanager" <<EOF
           #!/usr/bin/env bash
-          exec "$SDKMANAGER" "$@"
+          exec "$SDKMANAGER" "\$@"
           EOF
           chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
           echo "ANDROIDSDK=$ANDROID_HOME" >> "$GITHUB_ENV"
